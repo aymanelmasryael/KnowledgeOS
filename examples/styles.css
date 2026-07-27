@@ -1,0 +1,690 @@
+/* ═══════════════════════════════════════════════════════════════
+   AEL KnowledgeOS — Design System Kernel v1.0
+   
+   This is NOT page styling.
+   This is a Design System Kernel that defines all visual tokens
+   for any module that will run inside the KnowledgeOS Runtime.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── CSS Reset ─── */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ─── Design Tokens: Colors ─── */
+:root {
+    /* Core Palette */
+    --kos-black: #000000;
+    --kos-white: #FFFFFF;
+    --kos-transparent: transparent;
+
+    /* Semantic Colors: Dark Theme (Default) */
+    --kos-bg-primary: #0A0E17;
+    --kos-bg-secondary: #111827;
+    --kos-bg-tertiary: #1A2234;
+    --kos-bg-elevated: #1E293B;
+    --kos-bg-surface: #0F172A;
+
+    --kos-text-primary: #F1F5F9;
+    --kos-text-secondary: #94A3B8;
+    --kos-text-tertiary: #64748B;
+    --kos-text-muted: #475569;
+
+    --kos-border-primary: #1E293B;
+    --kos-border-secondary: #334155;
+    --kos-border-focus: #3B82F6;
+
+    --kos-accent-primary: #3B82F6;
+    --kos-accent-secondary: #60A5FA;
+    --kos-accent-tertiary: #93C5FD;
+    --kos-accent-hover: #2563EB;
+    --kos-accent-active: #1D4ED8;
+
+    --kos-success: #22C55E;
+    --kos-warning: #EAB308;
+    --kos-error: #EF4444;
+    --kos-info: #3B82F6;
+
+    /* Component Colors */
+    --kos-header-bg: rgba(10, 14, 23, 0.95);
+    --kos-sidebar-bg: #0F172A;
+    --kos-sidebar-width: 260px;
+    --kos-sidebar-collapsed-width: 60px;
+    --kos-statusbar-bg: rgba(15, 23, 42, 0.95);
+    --kos-statusbar-height: 32px;
+    --kos-header-height: 52px;
+
+    /* Overlay */
+    --kos-overlay-bg: rgba(0, 0, 0, 0.6);
+    --kos-overlay-blur: 4px;
+
+    /* Scrollbar */
+    --kos-scrollbar-width: 6px;
+    --kos-scrollbar-track: transparent;
+    --kos-scrollbar-thumb: #334155;
+    --kos-scrollbar-thumb-hover: #475569;
+}
+
+/* ─── Design Tokens: Light Theme ─── */
+[data-theme="light"] {
+    --kos-bg-primary: #F8FAFC;
+    --kos-bg-secondary: #F1F5F9;
+    --kos-bg-tertiary: #E2E8F0;
+    --kos-bg-elevated: #FFFFFF;
+    --kos-bg-surface: #FFFFFF;
+
+    --kos-text-primary: #0F172A;
+    --kos-text-secondary: #475569;
+    --kos-text-tertiary: #94A3B8;
+    --kos-text-muted: #CBD5E1;
+
+    --kos-border-primary: #E2E8F0;
+    --kos-border-secondary: #CBD5E1;
+    --kos-border-focus: #3B82F6;
+
+    --kos-header-bg: rgba(248, 250, 252, 0.95);
+    --kos-sidebar-bg: #F1F5F9;
+    --kos-statusbar-bg: rgba(241, 245, 249, 0.95);
+
+    --kos-overlay-bg: rgba(0, 0, 0, 0.3);
+}
+
+/* ─── Design Tokens: Typography ─── */
+:root {
+    --kos-font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --kos-font-mono: 'SF Mono', 'Fira Code', 'Cascadia Code', 'JetBrains Mono', monospace;
+
+    --kos-font-size-2xs: 0.625rem;   /* 10px */
+    --kos-font-size-xs: 0.75rem;     /* 12px */
+    --kos-font-size-sm: 0.8125rem;   /* 13px */
+    --kos-font-size-base: 0.875rem;  /* 14px */
+    --kos-font-size-md: 1rem;        /* 16px */
+    --kos-font-size-lg: 1.125rem;    /* 18px */
+    --kos-font-size-xl: 1.25rem;     /* 20px */
+    --kos-font-size-2xl: 1.5rem;     /* 24px */
+    --kos-font-size-3xl: 1.875rem;   /* 30px */
+    --kos-font-size-4xl: 2.25rem;    /* 36px */
+
+    --kos-font-weight-regular: 400;
+    --kos-font-weight-medium: 500;
+    --kos-font-weight-semibold: 600;
+    --kos-font-weight-bold: 700;
+
+    --kos-line-height-tight: 1.2;
+    --kos-line-height-snug: 1.375;
+    --kos-line-height-normal: 1.5;
+    --kos-line-height-relaxed: 1.625;
+
+    --kos-letter-spacing-tight: -0.025em;
+    --kos-letter-spacing-normal: 0;
+    --kos-letter-spacing-wide: 0.025em;
+    --kos-letter-spacing-wider: 0.05em;
+}
+
+/* ─── Design Tokens: Spacing Scale ─── */
+:root {
+    --kos-space-0: 0;
+    --kos-space-px: 1px;
+    --kos-space-0-5: 0.125rem;   /* 2px */
+    --kos-space-1: 0.25rem;      /* 4px */
+    --kos-space-1-5: 0.375rem;   /* 6px */
+    --kos-space-2: 0.5rem;       /* 8px */
+    --kos-space-2-5: 0.625rem;   /* 10px */
+    --kos-space-3: 0.75rem;      /* 12px */
+    --kos-space-3-5: 0.875rem;   /* 14px */
+    --kos-space-4: 1rem;         /* 16px */
+    --kos-space-5: 1.25rem;      /* 20px */
+    --kos-space-6: 1.5rem;       /* 24px */
+    --kos-space-7: 1.75rem;      /* 28px */
+    --kos-space-8: 2rem;         /* 32px */
+    --kos-space-9: 2.25rem;      /* 36px */
+    --kos-space-10: 2.5rem;      /* 40px */
+    --kos-space-12: 3rem;        /* 48px */
+    --kos-space-14: 3.5rem;      /* 56px */
+    --kos-space-16: 4rem;        /* 64px */
+    --kos-space-20: 5rem;        /* 80px */
+    --kos-space-24: 6rem;        /* 96px */
+}
+
+/* ─── Design Tokens: Border Radius ─── */
+:root {
+    --kos-radius-none: 0;
+    --kos-radius-sm: 4px;
+    --kos-radius-md: 6px;
+    --kos-radius-lg: 8px;
+    --kos-radius-xl: 12px;
+    --kos-radius-2xl: 16px;
+    --kos-radius-full: 9999px;
+}
+
+/* ─── Design Tokens: Shadows ─── */
+:root {
+    --kos-shadow-none: none;
+    --kos-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --kos-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
+    --kos-shadow-md: 0 4px 6px rgba(0, 0, 0, 0.3), 0 2px 4px rgba(0, 0, 0, 0.2);
+    --kos-shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.3), 0 4px 6px rgba(0, 0, 0, 0.2);
+    --kos-shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.3), 0 10px 10px rgba(0, 0, 0, 0.2);
+    --kos-shadow-2xl: 0 25px 50px rgba(0, 0, 0, 0.5);
+    --kos-shadow-inner: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+    --kos-shadow-glow: 0 0 20px rgba(59, 130, 246, 0.15);
+}
+
+/* ─── Design Tokens: Z-Index Layer System ─── */
+:root {
+    --kos-z-base: 0;
+    --kos-z-dropdown: 100;
+    --kos-z-sticky: 200;
+    --kos-z-header: 300;
+    --kos-z-sidebar: 400;
+    --kos-z-overlay: 500;
+    --kos-z-dialog: 600;
+    --kos-z-toast: 700;
+    --kos-z-tooltip: 800;
+    --kos-z-boot: 900;
+    --kos-z-max: 9999;
+}
+
+/* ─── Design Tokens: Motion ─── */
+:root {
+    --kos-duration-instant: 0ms;
+    --kos-duration-fast: 100ms;
+    --kos-duration-normal: 200ms;
+    --kos-duration-slow: 300ms;
+    --kos-duration-slower: 500ms;
+
+    --kos-ease-linear: linear;
+    --kos-ease-in: cubic-bezier(0.4, 0, 1, 1);
+    --kos-ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --kos-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+    --kos-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ─── Design Tokens: Grid System ─── */
+:root {
+    --kos-grid-columns: 12;
+    --kos-grid-gutter: var(--kos-space-6);
+    --kos-grid-margin: var(--kos-space-6);
+    --kos-container-sm: 640px;
+    --kos-container-md: 768px;
+    --kos-container-lg: 1024px;
+    --kos-container-xl: 1280px;
+    --kos-container-2xl: 1536px;
+}
+
+/* ─── Typography System ─── */
+body {
+    font-family: var(--kos-font-family);
+    font-size: var(--kos-font-size-base);
+    font-weight: var(--kos-font-weight-regular);
+    line-height: var(--kos-line-height-normal);
+    color: var(--kos-text-primary);
+    background-color: var(--kos-bg-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden;
+}
+
+/* ─── Shell Layout ─── */
+.kos-shell {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    background: var(--kos-bg-primary);
+}
+
+/* ─── Header ─── */
+.kos-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--kos-header-height);
+    padding: 0 var(--kos-space-4);
+    background: var(--kos-header-bg);
+    border-bottom: 1px solid var(--kos-border-primary);
+    z-index: var(--kos-z-header);
+    flex-shrink: 0;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.kos-header__left,
+.kos-header__right {
+    display: flex;
+    align-items: center;
+    gap: var(--kos-space-2);
+}
+
+.kos-header__center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+/* ─── Logo ─── */
+.kos-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--kos-space-2);
+    text-decoration: none;
+    user-select: none;
+}
+
+.kos-logo__mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: var(--kos-accent-primary);
+    color: var(--kos-white);
+    font-weight: var(--kos-font-weight-bold);
+    font-size: var(--kos-font-size-sm);
+    border-radius: var(--kos-radius-md);
+}
+
+.kos-logo__text {
+    font-weight: var(--kos-font-weight-semibold);
+    font-size: var(--kos-font-size-sm);
+    color: var(--kos-text-primary);
+    letter-spacing: var(--kos-letter-spacing-wide);
+}
+
+/* ─── Breadcrumb ─── */
+.kos-breadcrumb {
+    font-size: var(--kos-font-size-xs);
+    color: var(--kos-text-tertiary);
+    font-family: var(--kos-font-mono);
+}
+
+/* ─── Status Indicator ─── */
+.kos-status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--kos-radius-full);
+    background: var(--kos-success);
+    box-shadow: 0 0 6px rgba(34, 197, 94, 0.4);
+}
+
+.kos-status-indicator[data-status="booting"] {
+    background: var(--kos-warning);
+    box-shadow: 0 0 6px rgba(234, 179, 8, 0.4);
+    animation: kos-pulse 1.5s ease-in-out infinite;
+}
+
+.kos-status-indicator[data-status="error"] {
+    background: var(--kos-error);
+    box-shadow: 0 0 6px rgba(239, 68, 68, 0.4);
+}
+
+@keyframes kos-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+/* ─── Buttons ─── */
+.kos-sidebar-toggle,
+.kos-theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: var(--kos-radius-md);
+    background: var(--kos-transparent);
+    color: var(--kos-text-secondary);
+    cursor: pointer;
+    transition: background var(--kos-duration-fast) var(--kos-ease-out),
+                color var(--kos-duration-fast) var(--kos-ease-out);
+}
+
+.kos-sidebar-toggle:hover,
+.kos-theme-toggle:hover {
+    background: var(--kos-bg-tertiary);
+    color: var(--kos-text-primary);
+}
+
+/* ─── Icons (CSS-only placeholders) ─── */
+.kos-icon {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    position: relative;
+}
+
+.kos-icon--menu::before,
+.kos-icon--menu::after {
+    content: '';
+    position: absolute;
+    left: 2px;
+    width: 12px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 1px;
+}
+.kos-icon--menu::before { top: 4px; }
+.kos-icon--menu::after { top: 10px; }
+
+.kos-icon--theme {
+    width: 14px;
+    height: 14px;
+    border: 2px solid currentColor;
+    border-radius: var(--kos-radius-full);
+    position: relative;
+}
+.kos-icon--theme::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 3px;
+    width: 4px;
+    height: 7px;
+    background: currentColor;
+    border-radius: 0 0 4px 4px;
+}
+
+/* ─── Body Layout ─── */
+.kos-body {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* ─── Sidebar ─── */
+.kos-sidebar {
+    width: var(--kos-sidebar-width);
+    background: var(--kos-sidebar-bg);
+    border-right: 1px solid var(--kos-border-primary);
+    display: flex;
+    flex-direction: column;
+    z-index: var(--kos-z-sidebar);
+    flex-shrink: 0;
+    transition: width var(--kos-duration-normal) var(--kos-ease-out),
+                transform var(--kos-duration-normal) var(--kos-ease-out);
+    overflow: hidden;
+}
+
+.kos-sidebar__nav {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--kos-space-3);
+}
+
+.kos-sidebar__footer {
+    padding: var(--kos-space-3);
+    border-top: 1px solid var(--kos-border-primary);
+}
+
+/* ─── Nav List ─── */
+.kos-nav-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--kos-space-1);
+}
+
+/* ─── Runtime ─── */
+.kos-runtime {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+}
+
+.kos-viewport {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--kos-scrollbar-thumb) var(--kos-scrollbar-track);
+}
+
+.kos-viewport::-webkit-scrollbar {
+    width: var(--kos-scrollbar-width);
+}
+
+.kos-viewport::-webkit-scrollbar-track {
+    background: var(--kos-scrollbar-track);
+}
+
+.kos-viewport::-webkit-scrollbar-thumb {
+    background: var(--kos-scrollbar-thumb);
+    border-radius: var(--kos-radius-full);
+}
+
+.kos-viewport::-webkit-scrollbar-thumb:hover {
+    background: var(--kos-scrollbar-thumb-hover);
+}
+
+/* ─── Boot Screen ─── */
+.kos-boot-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    gap: var(--kos-space-6);
+    opacity: 1;
+    transition: opacity var(--kos-duration-slow) var(--kos-ease-out);
+}
+
+.kos-boot-screen[data-state="hidden"] {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.kos-boot-logo__mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    background: var(--kos-accent-primary);
+    color: var(--kos-white);
+    font-weight: var(--kos-font-weight-bold);
+    font-size: var(--kos-font-size-3xl);
+    border-radius: var(--kos-radius-xl);
+    box-shadow: var(--kos-shadow-glow);
+}
+
+.kos-boot-text {
+    font-family: var(--kos-font-mono);
+    font-size: var(--kos-font-size-sm);
+    color: var(--kos-text-secondary);
+}
+
+.kos-boot-progress {
+    width: 200px;
+    height: 3px;
+    background: var(--kos-bg-tertiary);
+    border-radius: var(--kos-radius-full);
+    overflow: hidden;
+}
+
+.kos-boot-progress__bar {
+    width: 0%;
+    height: 100%;
+    background: var(--kos-accent-primary);
+    border-radius: var(--kos-radius-full);
+    transition: width var(--kos-duration-normal) var(--kos-ease-out);
+}
+
+/* ─── Status Bar ─── */
+.kos-statusbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--kos-statusbar-height);
+    padding: 0 var(--kos-space-4);
+    background: var(--kos-statusbar-bg);
+    border-top: 1px solid var(--kos-border-primary);
+    font-family: var(--kos-font-mono);
+    font-size: var(--kos-font-size-2xs);
+    color: var(--kos-text-tertiary);
+    z-index: var(--kos-z-header);
+    flex-shrink: 0;
+}
+
+.kos-statusbar__left,
+.kos-statusbar__center,
+.kos-statusbar__right {
+    display: flex;
+    align-items: center;
+    gap: var(--kos-space-2);
+}
+
+.kos-statusbar__separator {
+    color: var(--kos-text-muted);
+}
+
+/* ─── Overlay ─── */
+.kos-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--kos-overlay-bg);
+    backdrop-filter: blur(var(--kos-overlay-blur));
+    -webkit-backdrop-filter: blur(var(--kos-overlay-blur));
+    z-index: var(--kos-z-overlay);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--kos-duration-normal) var(--kos-ease-out);
+}
+
+.kos-overlay[data-visible="true"] {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* ─── Dialog ─── */
+.kos-dialog {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(480px, calc(100vw - var(--kos-space-8)));
+    max-height: calc(100vh - var(--kos-space-16));
+    background: var(--kos-bg-elevated);
+    border: 1px solid var(--kos-border-primary);
+    border-radius: var(--kos-radius-xl);
+    box-shadow: var(--kos-shadow-2xl);
+    z-index: var(--kos-z-dialog);
+    overflow: hidden;
+    padding: 0;
+}
+
+.kos-dialog[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.kos-dialog::backdrop {
+    background: transparent;
+}
+
+.kos-dialog__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--kos-space-4) var(--kos-space-5);
+    border-bottom: 1px solid var(--kos-border-primary);
+}
+
+.kos-dialog__title {
+    font-size: var(--kos-font-size-md);
+    font-weight: var(--kos-font-weight-semibold);
+    color: var(--kos-text-primary);
+}
+
+.kos-dialog__close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: var(--kos-radius-md);
+    background: var(--kos-transparent);
+    color: var(--kos-text-secondary);
+    cursor: pointer;
+    font-size: var(--kos-font-size-lg);
+    transition: background var(--kos-duration-fast) var(--kos-ease-out);
+}
+
+.kos-dialog__close:hover {
+    background: var(--kos-bg-tertiary);
+}
+
+.kos-dialog__body {
+    padding: var(--kos-space-5);
+    overflow-y: auto;
+    color: var(--kos-text-secondary);
+    font-size: var(--kos-font-size-sm);
+    line-height: var(--kos-line-height-relaxed);
+}
+
+.kos-dialog__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--kos-space-2);
+    padding: var(--kos-space-3) var(--kos-space-5);
+    border-top: 1px solid var(--kos-border-primary);
+}
+
+/* ─── Engine Status (Sidebar Footer) ─── */
+.kos-engine-status {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kos-space-1);
+    font-family: var(--kos-font-mono);
+    font-size: var(--kos-font-size-2xs);
+    color: var(--kos-text-muted);
+}
+
+/* ─── Sidebar collapsed state ─── */
+.kos-shell[data-sidebar="collapsed"] .kos-sidebar {
+    width: var(--kos-sidebar-collapsed-width);
+}
+
+.kos-shell[data-sidebar="collapsed"] .kos-logo__text,
+.kos-shell[data-sidebar="collapsed"] .kos-sidebar__footer {
+    display: none;
+}
+
+/* ─── Responsive Foundation ─── */
+@media (max-width: 768px) {
+    .kos-sidebar {
+        position: fixed;
+        left: 0;
+        top: var(--kos-header-height);
+        bottom: var(--kos-statusbar-height);
+        transform: translateX(-100%);
+        z-index: var(--kos-z-sidebar);
+        box-shadow: var(--kos-shadow-xl);
+    }
+
+    .kos-shell[data-sidebar="open"] .kos-sidebar {
+        transform: translateX(0);
+    }
+
+    .kos-logo__text {
+        display: none;
+    }
+
+    .kos-header__center {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    :root {
+        --kos-sidebar-width: 100vw;
+    }
+
+    .kos-dialog {
+        width: calc(100vw - var(--kos-space-4));
+    }
+}

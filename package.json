@@ -1,0 +1,39 @@
+{
+  "name": "knowledgeos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Knowledge Operating System — A Knowledge Object-based platform",
+  "license": "UNLICENSED",
+  "workspaces": [
+    "kernel",
+    "persistence",
+    "graph",
+    "search",
+    "plugins",
+    "api",
+    "sdk/typescript"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "test": "npm run test --workspaces",
+    "lint": "npm run lint --workspaces",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "npm run typecheck --workspaces",
+    "clean": "npm run clean --workspaces",
+    "test:unit": "npm run test:unit --workspaces",
+    "test:integration": "npm run test:integration --workspaces",
+    "test:conformance": "npm run test:conformance --workspaces"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.4.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
