@@ -1,11 +1,17 @@
 /**
- * Lifecycle — Component lifecycle management for KnowledgeOS
+ * Lifecycle Engine — Deterministic state machine for KnowledgeOS components
  *
  * All components follow well-defined lifecycle states.
  * Lifecycle transitions are deterministic and auditable.
  *
+ * States: created → configured → initializing → ready → running → stopping → stopped
+ *                                                          ↓
+ *                                                       error → created (recovery)
+ *
  * @see specs/Kernel-Specification.md
  */
+
+import { LifecycleError } from "./errors.js";
 
 export type LifecycleState =
   | "created"
@@ -26,14 +32,34 @@ export interface LifecycleHooks {
   onError?: (error: Error) => Promise<void> | void;
 }
 
-export class Lifecycle {
+export interface StateTransition {
+  readonly from: LifecycleState;
+  readonly to: LifecycleState;
+  readonly timestamp: string;
+  readonly duration?: number;
+}
+
+const VALID_TRANSITIONS: Record<LifecycleState, LifecycleState[]> = {
+  created: ["configured"],
+  configured: ["initializing"],
+  initializing: ["ready", "error"],
+  ready: ["running"],
+  running: ["stopping", "error"],
+  stopping: ["stopped", "error"],
+  stopped: [],
+  error: ["created"],
+};
+
+export class LifecycleEngine {
   private state: LifecycleState = "created";
   private readonly hooks: LifecycleHooks;
-  private readonly stateHistory: Array<{ state: LifecycleState; timestamp: string }> = [];
+  private readonly history: StateTransition[] = [];
+  private readonly componentName: string;
 
-  constructor(hooks: LifecycleHooks = {}) {
+  constructor(componentName: string, hooks: LifecycleHooks = {}) {
+    this.componentName = componentName;
     this.hooks = hooks;
-    this.recordState("created");
+    this.recordTransition("created", "created");
   }
 
   /**
@@ -44,10 +70,31 @@ export class Lifecycle {
   }
 
   /**
-   * Get the full state history
+   * Get the component name
    */
-  getHistory(): ReadonlyArray<{ state: LifecycleState; timestamp: string }> {
-    return this.stateHistory;
+  getComponentName(): string {
+    return this.componentName;
+  }
+
+  /**
+   * Get the full state transition history
+   */
+  getHistory(): ReadonlyArray<StateTransition> {
+    return this.history;
+  }
+
+  /**
+   * Check if a transition is valid
+   */
+  canTransition(target: LifecycleState): boolean {
+    return VALID_TRANSITIONS[this.state]?.includes(target) ?? false;
+  }
+
+  /**
+   * Get valid transitions from current state
+   */
+  getValidTransitions(): LifecycleState[] {
+    return VALID_TRANSITIONS[this.state] ?? [];
   }
 
   /**
@@ -55,8 +102,17 @@ export class Lifecycle {
    */
   async configure(): Promise<void> {
     this.validateTransition("configured");
-    await this.hooks.onConfigure?.();
-    this.transition("configured");
+    const start = Date.now();
+    try {
+      await this.hooks.onConfigure?.();
+    } catch (err) {
+      await this.error(err instanceof Error ? err : new Error(String(err)));
+      throw new LifecycleError(
+        `Component "${this.componentName}" failed during configure: ${err instanceof Error ? err.message : String(err)}`,
+        { cause: err instanceof Error ? err : undefined },
+      );
+    }
+    this.transition("configured", Date.now() - start);
   }
 
   /**
@@ -64,7 +120,17 @@ export class Lifecycle {
    */
   async initialize(): Promise<void> {
     this.validateTransition("initializing");
-    this.transition("initializing");
+    const start = Date.now();
+    try {
+      await this.hooks.onInitialize?.();
+    } catch (err) {
+      await this.error(err instanceof Error ? err : new Error(String(err)));
+      throw new LifecycleError(
+        `Component "${this.componentName}" failed during initialize: ${err instanceof Error ? err.message : String(err)}`,
+        { cause: err instanceof Error ? err : undefined },
+      );
+    }
+    this.transition("initializing", Date.now() - start);
   }
 
   /**
@@ -72,8 +138,17 @@ export class Lifecycle {
    */
   async ready(): Promise<void> {
     this.validateTransition("ready");
-    await this.hooks.onReady?.();
-    this.transition("ready");
+    const start = Date.now();
+    try {
+      await this.hooks.onReady?.();
+    } catch (err) {
+      await this.error(err instanceof Error ? err : new Error(String(err)));
+      throw new LifecycleError(
+        `Component "${this.componentName}" failed during ready: ${err instanceof Error ? err.message : String(err)}`,
+        { cause: err instanceof Error ? err : undefined },
+      );
+    }
+    this.transition("ready", Date.now() - start);
   }
 
   /**
@@ -81,8 +156,17 @@ export class Lifecycle {
    */
   async start(): Promise<void> {
     this.validateTransition("running");
-    await this.hooks.onStart?.();
-    this.transition("running");
+    const start = Date.now();
+    try {
+      await this.hooks.onStart?.();
+    } catch (err) {
+      await this.error(err instanceof Error ? err : new Error(String(err)));
+      throw new LifecycleError(
+        `Component "${this.componentName}" failed during start: ${err instanceof Error ? err.message : String(err)}`,
+        { cause: err instanceof Error ? err : undefined },
+      );
+    }
+    this.transition("running", Date.now() - start);
   }
 
   /**
@@ -90,55 +174,83 @@ export class Lifecycle {
    */
   async stop(): Promise<void> {
     this.validateTransition("stopping");
+    const stopStart = Date.now();
     this.transition("stopping");
-    await this.hooks.onStop?.();
-    this.transition("stopped");
+
+    try {
+      await this.hooks.onStop?.();
+    } catch (err) {
+      const error = err instanceof Error ? err : new Error(String(err));
+      await this.error(error);
+      throw new LifecycleError(
+        `Component "${this.componentName}" failed during stop: ${error.message}`,
+        { cause: error },
+      );
+    }
+
+    this.transition("stopped", Date.now() - stopStart);
   }
 
   /**
    * Transition to error state
    */
   async error(err: Error): Promise<void> {
+    const currentState = this.state;
+    if (currentState === "error" || currentState === "stopped") {
+      return;
+    }
+
     this.transition("error");
-    await this.hooks.onError?.(err);
+
+    try {
+      await this.hooks.onError?.(err);
+    } catch {
+      // Error hook failure is non-blocking
+    }
+  }
+
+  /**
+   * Reset to created state (only from error state)
+   */
+  reset(): void {
+    if (this.state !== "error") {
+      throw new LifecycleError(
+        `Cannot reset component "${this.componentName}": current state is ${this.state}, must be error`,
+      );
+    }
+    this.transition("created");
   }
 
   /**
    * Validate that a transition is allowed
    */
   private validateTransition(target: LifecycleState): void {
-    const validTransitions: Record<LifecycleState, LifecycleState[]> = {
-      created: ["configured"],
-      configured: ["initializing"],
-      initializing: ["ready", "error"],
-      ready: ["running"],
-      running: ["stopping", "error"],
-      stopping: ["stopped", "error"],
-      stopped: [],
-      error: ["created"],
-    };
-
-    const allowed = validTransitions[this.state];
-    if (!allowed.includes(target)) {
-      throw new Error(`Invalid lifecycle transition: ${this.state} → ${target}`);
+    const allowed = VALID_TRANSITIONS[this.state];
+    if (!allowed?.includes(target)) {
+      throw new LifecycleError(
+        `Invalid lifecycle transition for "${this.componentName}": ${this.state} → ${target}. ` +
+          `Valid transitions: [${allowed?.join(", ") ?? "none"}]`,
+      );
     }
   }
 
   /**
    * Execute a state transition
    */
-  private transition(state: LifecycleState): void {
+  private transition(state: LifecycleState, duration?: number): void {
+    this.recordTransition(state, this.state, duration);
     this.state = state;
-    this.recordState(state);
   }
 
   /**
    * Record state transition in history
    */
-  private recordState(state: LifecycleState): void {
-    this.stateHistory.push({
-      state,
+  private recordTransition(to: LifecycleState, from: LifecycleState, duration?: number): void {
+    this.history.push({
+      from,
+      to,
       timestamp: new Date().toISOString(),
+      duration,
     });
   }
 }

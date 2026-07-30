@@ -9,8 +9,6 @@
     "build": "tsc",
     "test": "vitest run",
     "test:unit": "vitest run --reporter=verbose",
-    "test:integration": "vitest run --config vitest.integration.config.ts",
-    "test:conformance": "vitest run --config vitest.conformance.config.ts",
     "lint": "eslint src/",
     "typecheck": "tsc --noEmit",
     "clean": "rm -rf dist node_modules"

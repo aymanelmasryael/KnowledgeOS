@@ -7,19 +7,42 @@
  * - Dependency injection
  * - Service registry
  * - Configuration management
+ * - Error hierarchy
+ * - Kernel runtime
  */
 
+// Kernel Runtime
+export { Kernel } from "./kernel.js";
+export type { KernelOptions, KernelStats } from "./kernel.js";
+
+// EventBus
 export { EventBus } from "./event-bus.js";
-export type { Event, EventHandler, EventSubscription } from "./event-bus.js";
+export type { Event, EventHandler, EventSubscription, EventBusOptions } from "./event-bus.js";
 
-export { Lifecycle } from "./lifecycle.js";
-export type { LifecycleState, LifecycleHooks } from "./lifecycle.js";
+// Lifecycle
+export { LifecycleEngine } from "./lifecycle.js";
+export type { LifecycleState, LifecycleHooks, StateTransition } from "./lifecycle.js";
 
+// Container
 export { Container } from "./container.js";
-export type { Token, Factory, Provider } from "./container.js";
+export type { Token, Factory, Lifetime, Provider } from "./container.js";
 
+// Registry
 export { Registry } from "./registry.js";
-export type { ServiceDescriptor, ServiceFactory } from "./registry.js";
+export type { ServiceDescriptor, ServiceFactory, ServiceMetadata } from "./registry.js";
 
+// Config
 export { Config } from "./config.js";
-export type { ConfigSchema, ConfigValue } from "./config.js";
+export type { ConfigSchema, ConfigValue, ConfigValidationRule } from "./config.js";
+
+// Errors
+export {
+  KernelError,
+  ConfigurationError,
+  DependencyError,
+  LifecycleError,
+  EventError,
+  ServiceError,
+  ValidationError,
+} from "./errors.js";
+export type { ErrorCategory, ErrorSeverity, ErrorDetail, KernelErrorOptions } from "./errors.js";

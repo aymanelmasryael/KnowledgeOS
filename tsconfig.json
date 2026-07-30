@@ -3,7 +3,8 @@
     "target": "ES2022",
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
-    "lib": ["ES2022"],
+    "lib": ["ES2022", "DOM"],
+    "types": ["node"],
     "outDir": "dist",
     "rootDir": "src",
     "strict": true,
@@ -22,5 +23,14 @@
     "exactOptionalPropertyTypes": false,
     "noUncheckedIndexedAccess": true
   },
+  "references": [
+    { "path": "kernel" },
+    { "path": "persistence" },
+    { "path": "graph" },
+    { "path": "search" },
+    { "path": "plugin" },
+    { "path": "api" },
+    { "path": "sdk/typescript" }
+  ],
   "exclude": ["node_modules", "dist"]
 }

@@ -1,71 +1,127 @@
-# KnowledgeOS
+<div align="center">
+  <img src="ael-logo.svg" alt="AEL Digital Studio" width="80">
+  <br><br>
+  <h1>KnowledgeOS</h1>
+  <em>Knowledge Operating System</em>
+  <br><br>
+  <strong>Created by Ayman Elmasry</strong><br>
+  <em>AEL Digital Studio™</em>
+</div>
 
-Knowledge Operating System — A Knowledge Object-based platform with layered architecture.
+---
+
+## What is KnowledgeOS?
+
+KnowledgeOS is a Knowledge Operating System built with a layered architecture and a disciplined, evidence-governed engineering process.
+
+```
+Application
+    ↓
+SDK (TypeScript)
+    ↓
+Public API Contract Layer
+    ↓
+Kernel + Subsystems
+```
 
 ## Architecture
 
-KnowledgeOS v1.0 — Architecture Freeze declared. See `specs/` for the complete specification.
+| Layer | Component | Status |
+|-------|-----------|--------|
+| Foundation | Kernel | ✅ v1.0.0-alpha.1 |
+| Subsystem | Persistence | ✅ v1.0.0-alpha.1 |
+| Subsystem | Graph | ✅ v1.0.0-alpha.1 |
+| Subsystem | Search & Indexing | ✅ v1.0.0-alpha.1 |
+| Subsystem | Plugin System | ✅ v1.0.0-alpha.1 |
+| Contract | Public API | ✅ v1.0.0-alpha.1 |
+| SDK | TypeScript SDK | ✅ v1.0.0-alpha.1 |
 
-## Repository Structure
+## Metrics
 
-```
-knowledgeos/
-├── docs/
-│   ├── architecture/    — Architecture documentation
-│   ├── adr/             — Architecture Decision Records
-│   ├── rfc/             — Request for Comments
-│   ├── implementation/  — Implementation reports
-│   └── conformance/     — Conformance checklists
-├── specs/               — Frozen v1.0 specification documents
-├── kernel/              — Core platform (Kernel)
-├── persistence/         — Persistence subsystem
-├── graph/               — Knowledge Graph subsystem
-├── search/              — Search & Indexing subsystem
-├── plugins/             — Plugin / Domain SDK subsystem
-├── api/                 — Public API
-├── sdk/
-│   ├── typescript/      — TypeScript SDK
-│   ├── python/          — Python SDK
-│   ├── swift/           — Swift SDK
-│   ├── java/            — Java SDK
-│   ├── go/              — Go SDK
-│   └── rust/            — Rust SDK
-├── tools/               — Development tooling
-├── examples/            — Example applications
-├── benchmarks/          — Performance benchmarks
-├── tests/               — Cross-cutting tests
-├── scripts/             — Build and CI scripts
-└── packages/            — Shared packages
-```
+| Metric | Value |
+|--------|-------|
+| Source Files | 74 |
+| Test Files | 55 |
+| Tests | 794/794 |
+| Workspaces | 7 |
+| tsc --noEmit | ✅ Clean |
+| eslint | ✅ Clean |
 
-## Dependency Direction
+## Quick Start
 
-```
-Application → SDK → Public API → Kernel → Core Subsystems
-```
+```typescript
+import { KnowledgeClient } from "@knowledgeos/sdk";
 
-The Kernel is the only project referenced by higher layers.
+const client = KnowledgeClient.builder()
+  .endpoint("http://localhost:3000")
+  .tokenAuth("your-token")
+  .build();
 
-## Getting Started
+// Knowledge
+const result = await client.knowledge().get("object-id");
 
-```bash
-# Install dependencies
-npm install
+// Graph
+const node = await client.graph().getNode("node-id");
 
-# Build all packages
-npm run build
+// Search
+const results = await client.search().search({
+  query: "your query",
+  graphId: "graph-id",
+});
 
-# Run tests
-npm test
-
-# Run linting
-npm run lint
+// Discovery
+const platform = await client.discovery().describe();
+console.log(platform.operations);
 ```
 
-## Development
+## Engineering Charter
 
-See `docs/implementation/` for implementation reports and `docs/adr/` for architectural decisions.
+```text
+No implementation without justified requirements.
+No requirements without verified evidence.
+No decision outranks evidence.
+```
+
+Read the full charter: [ENGINEERING-CHARTER.md](docs/ENGINEERING-CHARTER.md)
+
+## Project Status
+
+```
+KnowledgeOS
+
+Engineering Charter:   v1.0 Adopted
+Foundation Cycle:      Closed
+Operating State:       Operational
+
+Engineering:           Closed
+Operations:            Active
+Evidence Collection:   Active
+
+Next Cycle:            Pending verified evidence
+```
+
+## Documentation
+
+- [Architecture Specification](specs/)
+- [Engineering Charter](docs/ENGINEERING-CHARTER.md)
+- [Stage Reports](docs/)
+- [ADRs](docs/)
 
 ## License
 
-See `LICENSE` for details.
+© 2026 AEL Digital Studio — Ayman Elmasry. All rights reserved.
+
+---
+
+<div align="center">
+  <sub>────────────────────────────────</sub>
+  <br><br>
+  <strong>KnowledgeOS</strong><br>
+  <em>Designed and engineered by Ayman Elmasry</em>
+  <br><br>
+  <strong>AEL Digital Studio™</strong><br>
+  <em>AEL Vision Framework v2.2</em><br>
+  <em>AEL Prompt IP System v1.0</em>
+  <br><br>
+  <sub>© 2026 AEL Digital Studio — Ayman Elmasry. All rights reserved.</sub>
+</div>

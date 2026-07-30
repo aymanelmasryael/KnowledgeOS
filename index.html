@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KnowledgeOS — Knowledge Operating System</title>
+  <meta name="description" content="KnowledgeOS — A disciplined, extensible, and verifiable Knowledge Operating System.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="ael-logo.svg" type="image/svg+xml">
+</head>
+<body>
+  <div class="ael-bg-grid"></div>
+  <div class="ael-bg-glow"></div>
+
+  <!-- Navigation -->
+  <nav class="ael-nav">
+    <div class="ael-nav-inner">
+      <div class="ael-nav-brand">
+        <img src="ael-logo.svg" alt="AEL" class="ael-nav-logo">
+        <span class="ael-nav-name">KnowledgeOS</span>
+      </div>
+      <div class="ael-nav-links">
+        <a href="#architecture">Architecture</a>
+        <a href="#sdk">SDK</a>
+        <a href="#charter">Charter</a>
+        <a href="docs/ENGINEERING-CHARTER.md" target="_blank">Docs</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="ael-hero">
+    <div class="ael-hero-inner">
+      <div class="ael-badge">
+        <span class="ael-badge-dot"></span>
+        v1.0.0-alpha.1 — Foundation Cycle Complete
+      </div>
+      <h1 class="ael-hero-title">
+        <span class="ael-hero-title-line">Knowledge</span>
+        <span class="ael-hero-title-line ael-hero-title-accent">Operating System</span>
+      </h1>
+      <p class="ael-hero-subtitle">
+        A disciplined, extensible, and verifiable platform for knowledge management.
+        Built with architecture-first principles, evidence-driven governance, and a repeatable engineering process.
+      </p>
+      <div class="ael-hero-actions">
+        <a href="#architecture" class="ael-btn ael-btn-primary">Explore Architecture</a>
+        <a href="#quickstart" class="ael-btn ael-btn-outline">Quick Start</a>
+      </div>
+      <div class="ael-hero-stats">
+        <div class="ael-stat">
+          <span class="ael-stat-value">794</span>
+          <span class="ael-stat-label">Tests Passing</span>
+        </div>
+        <div class="ael-stat">
+          <span class="ael-stat-value">74</span>
+          <span class="ael-stat-label">Source Files</span>
+        </div>
+        <div class="ael-stat">
+          <span class="ael-stat-value">7</span>
+          <span class="ael-stat-label">Workspaces</span>
+        </div>
+        <div class="ael-stat">
+          <span class="ael-stat-value">27</span>
+          <span class="ael-stat-label">API Operations</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Architecture -->
+  <section class="ael-section" id="architecture">
+    <div class="ael-section-inner">
+      <div class="ael-section-header">
+        <span class="ael-section-tag">Architecture</span>
+        <h2>Layered by Design</h2>
+        <p>Every layer has a single responsibility. Dependencies flow in one direction.</p>
+      </div>
+      <div class="ael-arch-grid">
+        <div class="ael-arch-card">
+          <div class="ael-arch-layer">Layer 0</div>
+          <h3>Kernel</h3>
+          <p>Foundation components: EventBus, Error Hierarchy, Config, Logger, Context, Plugin Registry, Timer, Validation.</p>
+          <div class="ael-arch-meta">
+            <span>8 components</span>
+            <span>169 tests</span>
+          </div>
+        </div>
+        <div class="ael-arch-card">
+          <div class="ael-arch-layer">Layer 1</div>
+          <h3>Subsystems</h3>
+          <p>Persistence, Graph, Search & Indexing, Plugin System. Each depends only on the Kernel.</p>
+          <div class="ael-arch-meta">
+            <span>4 subsystems</span>
+            <span>333 tests</span>
+          </div>
+        </div>
+        <div class="ael-arch-card">
+          <div class="ael-arch-layer">Layer 2</div>
+          <h3>Public API</h3>
+          <p>Contract Layer with 27 operations, 29 error codes, 8 lifecycle events, and contract-based validation.</p>
+          <div class="ael-arch-meta">
+            <span>13 modules</span>
+            <span>167 tests</span>
+          </div>
+        </div>
+        <div class="ael-arch-card">
+          <div class="ael-arch-layer">Layer 3</div>
+          <h3>SDK</h3>
+          <p>Thin TypeScript binding with fluent API, version negotiation, discovery, and pagination.</p>
+          <div class="ael-arch-meta">
+            <span>13 modules</span>
+            <span>125 tests</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SDK Quick Start -->
+  <section class="ael-section ael-section-alt" id="quickstart">
+    <div class="ael-section-inner">
+      <div class="ael-section-header">
+        <span class="ael-section-tag">SDK</span>
+        <h2>Quick Start</h2>
+        <p>Get started with KnowledgeOS in minutes.</p>
+      </div>
+      <div class="ael-code-block">
+        <div class="ael-code-header">
+          <span class="ael-code-dot ael-code-dot-red"></span>
+          <span class="ael-code-dot ael-code-dot-yellow"></span>
+          <span class="ael-code-dot ael-code-dot-green"></span>
+          <span class="ael-code-title">app.ts</span>
+        </div>
+        <pre class="ael-code"><code><span class="ael-code-kw">import</span> { KnowledgeClient } <span class="ael-code-kw">from</span> <span class="ael-code-str">"@knowledgeos/sdk"</span>;
+
+<span class="ael-code-comment">// Build the client</span>
+<span class="ael-code-kw">const</span> client = KnowledgeClient.<span class="ael-code-fn">builder</span>()
+  .<span class="ael-code-fn">endpoint</span>(<span class="ael-code-str">"https://api.knowledgeos.dev"</span>)
+  .<span class="ael-code-fn">tokenAuth</span>(<span class="ael-code-str">"your-api-token"</span>)
+  .<span class="ael-code-fn">fixedVersion</span>(<span class="ael-code-str">"v1"</span>)
+  .<span class="ael-code-fn">build</span>();
+
+<span class="ael-code-comment">// Knowledge operations</span>
+<span class="ael-code-kw">const</span> result = <span class="ael-code-kw">await</span> client.<span class="ael-code-fn">knowledge</span>().<span class="ael-code-fn">get</span>(<span class="ael-code-str">"object-id"</span>);
+
+<span class="ael-code-comment">// Graph operations</span>
+<span class="ael-code-kw">const</span> node = <span class="ael-code-kw">await</span> client.<span class="ael-code-fn">graph</span>().<span class="ael-code-fn">getNode</span>(<span class="ael-code-str">"node-id"</span>);
+
+<span class="ael-code-comment">// Search</span>
+<span class="ael-code-kw">const</span> results = <span class="ael-code-kw">await</span> client.<span class="ael-code-fn">search</span>().<span class="ael-code-fn">search</span>({
+  query: <span class="ael-code-str">"your search query"</span>,
+  graphId: <span class="ael-code-str">"graph-id"</span>,
+});
+
+<span class="ael-code-comment">// Discover the platform</span>
+<span class="ael-code-kw">const</span> platform = <span class="ael-code-kw">await</span> client.<span class="ael-code-fn">discovery</span>().<span class="ael-code-fn">describe</span>();
+console.<span class="ael-code-fn">log</span>(platform.operations);</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Charter -->
+  <section class="ael-section" id="charter">
+    <div class="ael-section-inner">
+      <div class="ael-section-header">
+        <span class="ael-section-tag">Governance</span>
+        <h2>Engineering Charter</h2>
+        <p>The principles that govern every decision.</p>
+      </div>
+      <div class="ael-charter-grid">
+        <div class="ael-charter-card">
+          <div class="ael-charter-icon">01</div>
+          <h3>No implementation without justified requirements.</h3>
+        </div>
+        <div class="ael-charter-card">
+          <div class="ael-charter-icon">02</div>
+          <h3>No requirements without verified evidence.</h3>
+        </div>
+        <div class="ael-charter-card">
+          <div class="ael-charter-icon">03</div>
+          <h3>No decision outranks evidence.</h3>
+        </div>
+      </div>
+      <div class="ael-charter-status">
+        <div class="ael-status-row">
+          <span class="ael-status-label">Engineering Charter</span>
+          <span class="ael-status-value ael-status-active">v1.0 Adopted</span>
+        </div>
+        <div class="ael-status-row">
+          <span class="ael-status-label">Foundation Cycle</span>
+          <span class="ael-status-value">Closed</span>
+        </div>
+        <div class="ael-status-row">
+          <span class="ael-status-label">Status</span>
+          <span class="ael-status-value ael-status-active">Operational Mode</span>
+        </div>
+        <div class="ael-status-row">
+          <span class="ael-status-label">Next Cycle</span>
+          <span class="ael-status-value">Pending verified community evidence</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="ael-footer">
+    <div class="ael-footer-inner">
+      <div class="ael-footer-brand">
+        <img src="ael-logo.svg" alt="AEL" class="ael-footer-logo">
+        <div>
+          <strong>KnowledgeOS</strong>
+          <span>Designed and engineered by Ayman Elmasry</span>
+        </div>
+      </div>
+      <div class="ael-footer-meta">
+        <span>AEL Digital Studio™</span>
+        <span>AEL Vision Framework v2.2</span>
+        <span>© 2026 AEL Digital Studio. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

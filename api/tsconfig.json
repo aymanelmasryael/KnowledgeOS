@@ -1,15 +1,12 @@
 {
   "extends": "../tsconfig.json",
   "compilerOptions": {
+    "composite": true,
     "outDir": "dist",
     "rootDir": "src"
   },
   "include": ["src"],
   "references": [
-    { "path": "../kernel" },
-    { "path": "../persistence" },
-    { "path": "../graph" },
-    { "path": "../search" },
-    { "path": "../plugins" }
+    { "path": "../kernel" }
   ]
 }

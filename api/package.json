@@ -17,10 +17,9 @@
   },
   "dependencies": {
     "@knowledgeos/kernel": "1.0.0",
-    "@knowledgeos/persistence": "1.0.0",
     "@knowledgeos/graph": "1.0.0",
     "@knowledgeos/search": "1.0.0",
-    "@knowledgeos/plugins": "1.0.0"
+    "@knowledgeos/plugin": "1.0.0"
   },
   "devDependencies": {
     "typescript": "^5.7.0",
