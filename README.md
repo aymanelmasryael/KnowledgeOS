@@ -18,6 +18,23 @@
   <a href="#how-it-was-built">How It Was Built</a>
 </div>
 
+<br>
+
+> **KnowledgeOS is an operating system for knowledge infrastructure — providing graph, search, persistence, plugins, and a unified developer SDK.**
+
+<br>
+
+<div align="center">
+
+![Version](https://img.shields.io/badge/version-v1.0.0--alpha.1-0074FF?style=flat-square)
+![Status](https://img.shields.io/badge/status-alpha-EB9E00?style=flat-square)
+![License](https://img.shields.io/badge/license-AEL--Digital--Studio-555555?style=flat-square)
+![Tests](https://img.shields.io/badge/tests-794%20passing-00B800?style=flat-square)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square)
+![Architecture](https://img.shields.io/badge/architecture-audited-0074FF?style=flat-square)
+
+</div>
+
 ---
 
 ## What is KnowledgeOS?
@@ -117,6 +134,18 @@ Every knowledge application (wiki, CMS, notebook, project manager, graph databas
 > - Applications depend only on the SDK.
 
 No circular dependencies. No layer skipping. This is enforced by the architecture and verified by automated audits.
+
+### Layer Responsibilities
+
+| Layer | Responsibility |
+|-------|---------------|
+| **Kernel** | Core runtime services (events, errors, config, logging, context, validation, registry, timer) |
+| **Persistence** | Data storage abstraction (pluggable backends) |
+| **Graph** | Knowledge relationships (nodes, edges, traversal) |
+| **Search** | Query, indexing, and relevance ranking |
+| **Plugins** | Extensibility (lifecycle-managed add-ons) |
+| **Public API** | Stable, versioned application contract |
+| **SDK** | Developer experience (fluent client, discovery, pagination) |
 
 ---
 
@@ -362,6 +391,37 @@ console.log(platform.operations); // 27 available operations
 
 ---
 
+## Project Roadmap
+
+### v1.0.0-alpha.1 (Current) — Foundation Cycle
+
+| Area | Status |
+|------|--------|
+| Kernel | ✅ 8 components, 169 tests |
+| Persistence | ✅ In-memory backend, 92 tests |
+| Graph | ✅ Node/edge model, 101 tests |
+| Search | ✅ Full-text, BM25, TF-IDF, fuzzy, 73 tests |
+| Plugin System | ✅ Lifecycle, registry, 67 tests |
+| Public API | ✅ 27 operations, 29 error codes, 167 tests |
+| TypeScript SDK | ✅ Fluent client, 125 tests |
+| Architecture Audit | ✅ Complete |
+| Certification | ✅ Granted |
+
+### v1.1.0 (Future — Pending evidence)
+
+| Area | Status |
+|------|--------|
+| Plugin Hot-Reload | 🔜 Requires verified community need |
+| Advanced Query Language | 🔜 Requires verified community need |
+| Webhook / Event Subscriptions | 🔜 Requires verified community need |
+| PostgreSQL Backend | 🔜 Requires verified community need |
+| Admin Dashboard | 🔜 Requires verified community need |
+
+> 🧭 Nothing in v1.1 is planned — everything is **pending community evidence**.  
+> See the [Engineering Charter](docs/ENGINEERING-CHARTER.md) for how new work is justified.
+
+---
+
 ## How It Was Built
 
 KnowledgeOS was not built by jumping into code. It followed a disciplined process:
@@ -422,6 +482,20 @@ KnowledgeOS v1.0.0-alpha.1 is the **foundation**. It is complete, tested, audite
 | Stage Reports | [docs/](docs/) |
 | Architecture Decision Records | [docs/](docs/) |
 | Audit Reports | [docs/](docs/) |
+
+---
+
+## Contributing
+
+KnowledgeOS follows an evidence-governed engineering process. Before contributing:
+
+1. **Open an issue first** — discuss your proposal before writing code
+2. **Architectural changes require an ADR** — Architecture Decision Records must be reviewed and accepted
+3. **Follow the Engineering Charter** — no implementation without justified requirements
+4. **All features need evidence** — new capabilities must be justified by verified community need, not guesses
+5. **Keep the layers clean** — no circular dependencies, no layer skipping
+
+Read the full [Engineering Charter](docs/ENGINEERING-CHARTER.md) before contributing.
 
 ---
 
