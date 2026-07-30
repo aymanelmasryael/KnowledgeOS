@@ -28,7 +28,7 @@
     { "path": "persistence" },
     { "path": "graph" },
     { "path": "search" },
-    { "path": "plugin" },
+    { "path": "plugins" },
     { "path": "api" },
     { "path": "sdk/typescript" }
   ],
