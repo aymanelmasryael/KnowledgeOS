@@ -4,64 +4,333 @@
   <h1>KnowledgeOS</h1>
   <em>Knowledge Operating System</em>
   <br><br>
+  <strong>v1.0.0-alpha.1</strong> — Foundation Cycle Complete
+  <br>
   <strong>Created by Ayman Elmasry</strong><br>
   <em>AEL Digital Studio™</em>
+  <br><br>
+  <a href="#what-is-knowledgeos">What is it?</a> •
+  <a href="#the-problem">The Problem</a> •
+  <a href="#architecture-overview">Architecture</a> •
+  <a href="#layers-explained">Layers</a> •
+  <a href="#what-you-can-do-with-it">What You Can Do</a> •
+  <a href="#quick-start">Quick Start</a> •
+  <a href="#how-it-was-built">How It Was Built</a>
 </div>
 
 ---
 
 ## What is KnowledgeOS?
 
-KnowledgeOS is a Knowledge Operating System built with a layered architecture and a disciplined, evidence-governed engineering process.
+KnowledgeOS is a **platform** for managing knowledge — not an app, not a database, not a note-taking tool.
+
+Think of it like an operating system:
+
+| OS | What it manages |
+|----|----------------|
+| Windows / Linux | Files, processes, memory, devices |
+| **KnowledgeOS** | **Knowledge** — objects, relationships, search, plugins |
+
+Just as an operating system provides foundational services that every application can use (file system, networking, processes), KnowledgeOS provides foundational services that every knowledge application needs:
+
+- Store and retrieve knowledge objects
+- Connect them in a graph of relationships
+- Search across everything
+- Extend functionality with plugins
+- Do it all through a stable API and SDK
+
+Instead of building these from scratch every time, you build **on top of** KnowledgeOS.
+
+---
+
+## The Problem
+
+Every knowledge application (wiki, CMS, notebook, project manager, graph database, AI memory layer) builds the same things:
+
+| Component | Every app rebuilds it |
+|-----------|----------------------|
+| Storage | Database schema, CRUD, migrations |
+| Search | Index, query parser, ranker |
+| Graph | Node/edge model, traversal |
+| Plugins | Extension system, lifecycle |
+| API | Routes, validation, errors |
+| SDK | Client library, auth, pagination |
+
+**KnowledgeOS provides all of these as a single, stable platform.** Applications become thin clients that use KnowledgeOS services. This means:
+
+- ✅ **Faster development** — no need to rebuild infrastructure
+- ✅ **Consistent behavior** — one storage layer, one search engine, one API contract
+- ✅ **Extensible by design** — plugins add capabilities without modifying the core
+- ✅ **Future-proof** — swap storage backends, add search algorithms, all without changing your code
+
+---
+
+## Architecture Overview
 
 ```
-Application
-    ↓
-SDK (TypeScript)
-    ↓
-Public API Contract Layer
-    ↓
-Kernel + Subsystems
+┌─────────────────────────────────────────────────────────┐
+│                     Application                          │
+│              (your code, any framework)                  │
+└────────────────────────┬────────────────────────────────┘
+                         │
+┌────────────────────────▼────────────────────────────────┐
+│            TypeScript SDK (Layer 3)                      │
+│  Fluent client, discovery, pagination, versioning        │
+└────────────────────────┬────────────────────────────────┘
+                         │
+┌────────────────────────▼────────────────────────────────┐
+│            Public API (Layer 2)                          │
+│  27 operations, 29 error codes, contract validation      │
+└────────────────────────┬────────────────────────────────┘
+                         │
+┌────────────────────────┼────────────────────────────────┐
+│         ┌──────────────┼──────────────┐                  │
+│         ▼              ▼              ▼                  │
+│  ┌──────────┐  ┌──────────┐  ┌──────────────┐           │
+│  │ Graph    │  │ Search   │  │ Plugin Sys   │           │
+│  │ Subsystem│  │ Subsystem│  │ Subsystem    │           │
+│  └────┬─────┘  └────┬─────┘  └──────┬───────┘           │
+│       │             │               │                   │
+│  ┌────▼─────────────▼───────────────▼───────┐           │
+│  │            Persistence                   │           │
+│  │       (storage abstraction)              │           │
+│  └────────────────┬────────────────────────┘           │
+│  Layer 1          │                                     │
+├───────────────────┼─────────────────────────────────────┤
+│  Layer 0          │                                     │
+│  ┌────────────────▼────────────────────────────────┐    │
+│  │              Kernel                              │    │
+│  │  EventBus · Logger · Config · Error System       │    │
+│  │  Validation · Context · Registry · Timer         │    │
+│  └─────────────────────────────────────────────────┘    │
+└─────────────────────────────────────────────────────────┘
 ```
 
-## Architecture
+### The Rule
 
-| Layer | Component | Status |
-|-------|-----------|--------|
-| Foundation | Kernel | ✅ v1.0.0-alpha.1 |
-| Subsystem | Persistence | ✅ v1.0.0-alpha.1 |
-| Subsystem | Graph | ✅ v1.0.0-alpha.1 |
-| Subsystem | Search & Indexing | ✅ v1.0.0-alpha.1 |
-| Subsystem | Plugin System | ✅ v1.0.0-alpha.1 |
-| Contract | Public API | ✅ v1.0.0-alpha.1 |
-| SDK | TypeScript SDK | ✅ v1.0.0-alpha.1 |
+> Dependencies flow **downward only**.
+>
+> - Kernel knows about nothing outside itself.
+> - Subsystems depend only on the Kernel.
+> - The Public API depends only on Subsystems.
+> - The SDK depends only on the Public API.
+> - Applications depend only on the SDK.
 
-## Metrics
+No circular dependencies. No layer skipping. This is enforced by the architecture and verified by automated audits.
 
-| Metric | Value |
-|--------|-------|
-| Source Files | 74 |
-| Test Files | 55 |
-| Tests | 794/794 |
-| Workspaces | 7 |
-| tsc --noEmit | ✅ Clean |
-| eslint | ✅ Clean |
+---
+
+## Layers Explained
+
+### Layer 0: Kernel (Foundation)
+
+**What it is:** The heart of the system. 8 components that everything else relies on.
+
+| Component | What it does |
+|-----------|-------------|
+| **EventBus** | Publish/subscribe messaging between components |
+| **Error System** | Structured error hierarchy (29 error codes) |
+| **Config** | Centralized configuration management |
+| **Logger** | Structured logging with levels |
+| **Context** | Request-scoped metadata propagation |
+| **Registry** | Component and plugin registration |
+| **Validation** | Schema-based input validation |
+| **Timer** | Timing and scheduling utilities |
+
+**Tests:** 169
+
+---
+
+### Layer 1: Subsystems
+
+#### Persistence
+
+**What it is:** An abstraction layer over storage.
+
+- Save and load knowledge objects
+- Pluggable backends (in-memory now, SQLite/PostgreSQL/MongoDB later)
+- No SQL or driver code leaks into other layers
+
+**Tests:** 92
+
+#### Graph
+
+**What it is:** Knowledge represented as a graph of nodes and edges.
+
+Instead of tables:
+```
+Person ──works_on──► Project ──uses──► Tool
+```
+
+You get:
+```
+getNode(id) → node with its relationships
+traverse(startNode, depth) → subgraph
+queryGraph(filter) → matching nodes
+```
+
+Relationships are first-class citizens, not foreign keys.
+
+**Tests:** 101
+
+#### Search & Indexing
+
+**What it is:** Full-text search across all knowledge objects.
+
+| Feature | What it means |
+|---------|-------------|
+| Full Text Search | Search across all text fields |
+| BM25 Ranking | Relevance scoring (industry standard) |
+| TF-IDF | Term frequency weighting |
+| Fuzzy Search | Typo-tolerant matching |
+
+**Tests:** 73
+
+#### Plugin System
+
+**What it is:** Extend KnowledgeOS without modifying the core.
+
+Plugins have their own lifecycle:
+```
+Register → Initialize → Activate → Execute → Deactivate → Unregister
+```
+
+Example plugins you could build:
+- Markdown renderer
+- PDF importer/exporter
+- AI embedding worker
+- Custom notification system
+
+**Tests:** 67
+
+---
+
+### Layer 2: Public API
+
+**What it is:** The official contract. Every operation goes through here. Nothing accesses the kernel or subsystems directly.
+
+| Capability | Operations |
+|-----------|-----------|
+| **Knowledge** | create, get, update, delete, list, query |
+| **Graph** | getNode, createNode, updateNode, deleteNode, createEdge, deleteEdge, traverse, queryGraph |
+| **Search** | search, index, reindex, suggest |
+| **Plugin** | register, unregister, getStatus, list, configure, callOperation |
+| **System** | health, describe, version |
+
+All operations return structured errors (29 error codes), validated requests, and consistent response formats.
+
+**Tests:** 167
+
+---
+
+### Layer 3: TypeScript SDK
+
+**What it is:** The developer-friendly interface. Instead of raw HTTP calls, you get a fluent, typed client.
+
+```typescript
+// Before (raw HTTP)
+const res = await fetch("/api/v1/graph/nodes/" + id);
+const data = await res.json();
+
+// With SDK
+const node = await client.graph().getNode(id);
+```
+
+| Module | Purpose |
+|--------|---------|
+| KnowledgeClient | Main entry point (builder pattern) |
+| knowledge() | Knowledge CRUD operations |
+| graph() | Graph node/edge operations |
+| search() | Search and indexing |
+| plugin() | Plugin management |
+| system() | Health, version, describe |
+| discovery() | Platform capability discovery |
+
+The SDK auto-detects API version, supports pagination, and provides full TypeScript types.
+
+**Tests:** 125
+
+---
+
+## What You Can Do With It
+
+### If you are a developer building a knowledge app:
+
+```typescript
+// Store anything
+await client.knowledge().create({
+  type: "document",
+  title: "Architecture Decision Record",
+  content: "...",
+  tags: ["architecture", "adr"]
+});
+
+// Connect it
+await client.graph().createEdge({
+  sourceId: doc.id,
+  targetId: project.id,
+  relationship: "belongs_to"
+});
+
+// Find it later
+const results = await client.search().search({
+  query: "architecture decision",
+  graphId: project.id
+});
+
+// Extend it
+const plugin = await client.plugin().register({
+  name: "ai-summarizer",
+  version: "1.0.0",
+  operations: ["summarize"]
+});
+```
+
+### If you are a product owner:
+
+- **Faster time to market** — your team focuses on your domain, not infrastructure
+- **Stable foundation** — API contract is frozen; your integrations won't break
+- **Extensible** — add features via plugins without touching the core
+- **Future-proof** — swap storage, upgrade search, add capabilities — all behind the same API
+
+### If you are an architect:
+
+- **Clean separation** — layers with single responsibilities, one-way dependencies
+- **Proven quality** — 794 tests, type-safe (TypeScript strict), lint-clean
+- **Evidence-governed** — every decision justified by verified evidence, not assumptions
+- **Auditable** — full stage reports, architecture audits, certification records
+
+---
 
 ## Quick Start
+
+### 1. Install
+
+```bash
+npm install @knowledgeos/sdk
+```
+
+### 2. Connect
 
 ```typescript
 import { KnowledgeClient } from "@knowledgeos/sdk";
 
 const client = KnowledgeClient.builder()
-  .endpoint("http://localhost:3000")
-  .tokenAuth("your-token")
+  .endpoint("https://api.knowledgeos.dev")
+  .tokenAuth("your-api-token")
+  .fixedVersion("v1")
   .build();
+```
 
+### 3. Use
+
+```typescript
 // Knowledge
 const result = await client.knowledge().get("object-id");
 
 // Graph
 const node = await client.graph().getNode("node-id");
+const subgraph = await client.graph().traverse("node-id", 2);
 
 // Search
 const results = await client.search().search({
@@ -71,41 +340,90 @@ const results = await client.search().search({
 
 // Discovery
 const platform = await client.discovery().describe();
-console.log(platform.operations);
+console.log(platform.operations); // 27 available operations
 ```
 
-## Engineering Charter
+---
 
-```text
-No implementation without justified requirements.
-No requirements without verified evidence.
-No decision outranks evidence.
+## Project Metrics
+
+| Metric | Value |
+|--------|-------|
+| Source Files | 74 |
+| Test Files | 55 |
+| **Tests** | **794 / 794 passing** |
+| Workspaces | 7 |
+| TypeScript (`tsc --noEmit`) | ✅ Clean |
+| ESLint | ✅ Clean |
+| Architecture Audit | ✅ No circular dependencies ✅ One-way dependency flow |
+| Public API Operations | 27 |
+| Error Codes | 29 |
+| Lifecycle Events | 8 |
+
+---
+
+## How It Was Built
+
+KnowledgeOS was not built by jumping into code. It followed a disciplined process:
+
 ```
+1. Vision ────────── What are we building and why?
+2. Methodology ───── How will we build it?
+3. Requirements ──── What must it do?
+4. Architecture ──── How is it structured?
+5. Freeze ────────── Architecture and API locked before implementation
+6. Implementation ── Build each layer (Kernel → Subsystems → API → SDK)
+7. Testing ───────── 794 tests across all layers
+8. Audit ─────────── Implementation audit, Architecture audit, Platform audit
+9. Certification ─── Formal certification for public release
+10. Release ──────── v1.0.0-alpha.1 published
+```
+
+### Engineering Charter
+
+Three principles govern all future development:
+
+> **1. No implementation without justified requirements.**
+>
+> **2. No requirements without verified evidence.**
+>
+> **3. No decision outranks evidence.**
+
+Every future feature must be justified by actual usage data, not guesses.
 
 Read the full charter: [ENGINEERING-CHARTER.md](docs/ENGINEERING-CHARTER.md)
 
-## Project Status
+---
+
+## Current Status
 
 ```
-KnowledgeOS
-
 Engineering Charter:   v1.0 Adopted
 Foundation Cycle:      Closed
 Operating State:       Operational
 
-Engineering:           Closed
+Engineering:           Closed (no active development)
 Operations:            Active
-Evidence Collection:   Active
+Evidence Collection:   Active (begins after public release)
 
-Next Cycle:            Pending verified evidence
+Next Cycle:            Pending verified community evidence
 ```
+
+KnowledgeOS v1.0.0-alpha.1 is the **foundation**. It is complete, tested, audited, and certified. What comes next depends on what the community actually needs — verified through real usage.
+
+---
 
 ## Documentation
 
-- [Architecture Specification](specs/)
-- [Engineering Charter](docs/ENGINEERING-CHARTER.md)
-- [Stage Reports](docs/)
-- [ADRs](docs/)
+| Resource | Link |
+|----------|------|
+| Architecture Specifications | [specs/](specs/) |
+| Engineering Charter | [docs/ENGINEERING-CHARTER.md](docs/ENGINEERING-CHARTER.md) |
+| Stage Reports | [docs/](docs/) |
+| Architecture Decision Records | [docs/](docs/) |
+| Audit Reports | [docs/](docs/) |
+
+---
 
 ## License
 
