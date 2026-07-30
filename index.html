@@ -23,10 +23,11 @@
         <span class="ael-nav-name">KnowledgeOS</span>
       </div>
       <div class="ael-nav-links">
-        <a href="#architecture">Architecture</a>
-        <a href="#sdk">SDK</a>
-        <a href="#charter">Charter</a>
-        <a href="docs/ENGINEERING-CHARTER.md" target="_blank">Docs</a>
+        <a href="https://github.com/aymanelmasryael/KnowledgeOS/blob/master/docs/architecture/README.md">Architecture</a>
+        <a href="docs/api/index.html">API Reference</a>
+        <a href="https://github.com/aymanelmasryael/KnowledgeOS/tree/master/examples">Examples</a>
+        <a href="https://github.com/aymanelmasryael/KnowledgeOS/blob/master/docs/index.md">Documentation</a>
+        <a href="https://github.com/aymanelmasryael/KnowledgeOS">GitHub</a>
       </div>
     </div>
   </nav>
@@ -47,8 +48,9 @@
         Built with architecture-first principles, evidence-driven governance, and a repeatable engineering process.
       </p>
       <div class="ael-hero-actions">
-        <a href="#architecture" class="ael-btn ael-btn-primary">Explore Architecture</a>
-        <a href="#quickstart" class="ael-btn ael-btn-outline">Quick Start</a>
+        <a href="https://github.com/aymanelmasryael/KnowledgeOS/blob/master/docs/getting-started.md" class="ael-btn ael-btn-primary">Get Started</a>
+        <a href="https://github.com/aymanelmasryael/KnowledgeOS/blob/master/docs/architecture/README.md" class="ael-btn ael-btn-outline">Architecture</a>
+        <a href="https://github.com/aymanelmasryael/KnowledgeOS/blob/master/examples/quickstart.ts" class="ael-btn ael-btn-outline">Quickstart Demo</a>
       </div>
       <div class="ael-hero-stats">
         <div class="ael-stat">
@@ -80,7 +82,7 @@
         <p>Every layer has a single responsibility. Dependencies flow in one direction.</p>
       </div>
       <div class="ael-arch-grid">
-        <div class="ael-arch-card">
+        <a href="https://github.com/aymanelmasryael/KnowledgeOS/blob/master/docs/kernel.md" class="ael-arch-card">
           <div class="ael-arch-layer">Layer 0</div>
           <h3>Kernel</h3>
           <p>Foundation components: EventBus, Error Hierarchy, Config, Logger, Context, Plugin Registry, Timer, Validation.</p>
@@ -88,8 +90,8 @@
             <span>8 components</span>
             <span>169 tests</span>
           </div>
-        </div>
-        <div class="ael-arch-card">
+        </a>
+        <a href="https://github.com/aymanelmasryael/KnowledgeOS/blob/master/docs/architecture/README.md" class="ael-arch-card">
           <div class="ael-arch-layer">Layer 1</div>
           <h3>Subsystems</h3>
           <p>Persistence, Graph, Search & Indexing, Plugin System. Each depends only on the Kernel.</p>
@@ -97,8 +99,8 @@
             <span>4 subsystems</span>
             <span>333 tests</span>
           </div>
-        </div>
-        <div class="ael-arch-card">
+        </a>
+        <a href="https://github.com/aymanelmasryael/KnowledgeOS/blob/master/docs/api.md" class="ael-arch-card">
           <div class="ael-arch-layer">Layer 2</div>
           <h3>Public API</h3>
           <p>Contract Layer with 27 operations, 29 error codes, 8 lifecycle events, and contract-based validation.</p>
@@ -106,8 +108,8 @@
             <span>13 modules</span>
             <span>167 tests</span>
           </div>
-        </div>
-        <div class="ael-arch-card">
+        </a>
+        <a href="https://github.com/aymanelmasryael/KnowledgeOS/blob/master/docs/sdk.md" class="ael-arch-card">
           <div class="ael-arch-layer">Layer 3</div>
           <h3>SDK</h3>
           <p>Thin TypeScript binding with fluent API, version negotiation, discovery, and pagination.</p>
@@ -115,27 +117,49 @@
             <span>13 modules</span>
             <span>125 tests</span>
           </div>
-        </div>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- SDK Quick Start -->
+  <!-- Quick Start -->
   <section class="ael-section ael-section-alt" id="quickstart">
     <div class="ael-section-inner">
       <div class="ael-section-header">
-        <span class="ael-section-tag">SDK</span>
-        <h2>Quick Start</h2>
-        <p>Get started with KnowledgeOS in minutes.</p>
+        <span class="ael-section-tag">Quick Start</span>
+        <h2>Try KnowledgeOS</h2>
+        <p>Clone the repository, install dependencies, and run the demo.</p>
       </div>
       <div class="ael-code-block">
         <div class="ael-code-header">
           <span class="ael-code-dot ael-code-dot-red"></span>
           <span class="ael-code-dot ael-code-dot-yellow"></span>
           <span class="ael-code-dot ael-code-dot-green"></span>
-          <span class="ael-code-title">app.ts</span>
+          <span class="ael-code-title">terminal</span>
         </div>
-        <pre class="ael-code"><code><span class="ael-code-kw">import</span> { KnowledgeClient } <span class="ael-code-kw">from</span> <span class="ael-code-str">"@knowledgeos/sdk"</span>;
+        <pre class="ael-code"><code><span class="ael-code-comment"># Clone and build</span>
+git clone https://github.com/aymanelmasryael/KnowledgeOS.git
+<span class="ael-code-str">cd</span> KnowledgeOS
+npm install
+npm run build
+
+<span class="ael-code-comment"># Run the quickstart demo</span>
+npm start</code></pre>
+      </div>
+      <div style="text-align: center; margin-top: 32px;">
+        <a href="https://github.com/aymanelmasryael/KnowledgeOS/blob/master/docs/getting-started.md" class="ael-btn ael-btn-primary">Getting Started Guide</a>
+        <a href="https://github.com/aymanelmasryael/KnowledgeOS/blob/master/examples/quickstart.ts" class="ael-btn ael-btn-outline">Quickstart Source</a>
+        <a href="https://github.com/aymanelmasryael/KnowledgeOS/tree/master/examples" class="ael-btn ael-btn-outline">All Examples</a>
+      </div>
+      <div style="text-align: center; margin-top: 48px;">
+        <div class="ael-code-block" style="max-width: 800px;">
+          <div class="ael-code-header">
+            <span class="ael-code-dot ael-code-dot-red"></span>
+            <span class="ael-code-dot ael-code-dot-yellow"></span>
+            <span class="ael-code-dot ael-code-dot-green"></span>
+            <span class="ael-code-title">app.ts — SDK usage example</span>
+          </div>
+          <pre class="ael-code"><code><span class="ael-code-kw">import</span> { KnowledgeClient } <span class="ael-code-kw">from</span> <span class="ael-code-str">"@knowledgeos/sdk"</span>;
 
 <span class="ael-code-comment">// Build the client</span>
 <span class="ael-code-kw">const</span> client = KnowledgeClient.<span class="ael-code-fn">builder</span>()
@@ -159,12 +183,79 @@
 <span class="ael-code-comment">// Discover the platform</span>
 <span class="ael-code-kw">const</span> platform = <span class="ael-code-kw">await</span> client.<span class="ael-code-fn">discovery</span>().<span class="ael-code-fn">describe</span>();
 console.<span class="ael-code-fn">log</span>(platform.operations);</code></pre>
+        </div>
+        <p style="color: var(--ael-text-muted); font-size: 14px; margin-top: 12px;">
+          Note: <code>@knowledgeos/sdk</code> is not yet published to npm. The SDK code above requires cloning the repository and using workspace references. See the <a href="https://github.com/aymanelmasryael/KnowledgeOS/blob/master/examples/06-sdk.ts" style="color: var(--ael-blue);">SDK example</a> for a fully runnable version.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Developer Resources -->
+  <section class="ael-section" id="resources">
+    <div class="ael-section-inner">
+      <div class="ael-section-header">
+        <span class="ael-section-tag">Resources</span>
+        <h2>Developer Resources</h2>
+        <p>Everything you need to understand, build with, and contribute to KnowledgeOS.</p>
+      </div>
+      <div class="ael-resources-grid">
+        <a href="https://github.com/aymanelmasryael/KnowledgeOS/blob/master/docs/index.md" class="ael-resource-card">
+          <div class="ael-resource-icon">📖</div>
+          <h3>Documentation Hub</h3>
+          <p>Component guides, architecture overview, concepts, and FAQ.</p>
+        </a>
+        <a href="https://github.com/aymanelmasryael/KnowledgeOS/blob/master/docs/getting-started.md" class="ael-resource-card">
+          <div class="ael-resource-icon">🚀</div>
+          <h3>Getting Started</h3>
+          <p>Clone, install, build, and run your first KnowledgeOS application.</p>
+        </a>
+        <a href="docs/api/index.html" class="ael-resource-card">
+          <div class="ael-resource-icon">⚡</div>
+          <h3>API Reference</h3>
+          <p>Complete TypeDoc-generated API documentation for all 7 workspaces.</p>
+        </a>
+        <a href="https://github.com/aymanelmasryael/KnowledgeOS/tree/master/examples" class="ael-resource-card">
+          <div class="ael-resource-icon">💻</div>
+          <h3>Examples</h3>
+          <p>8 runnable TypeScript examples covering every subsystem.</p>
+        </a>
+        <a href="https://github.com/aymanelmasryael/KnowledgeOS" class="ael-resource-card">
+          <div class="ael-resource-icon">📦</div>
+          <h3>GitHub Repository</h3>
+          <p>Source code, issues, discussions, and release history.</p>
+        </a>
+        <a href="https://github.com/aymanelmasryael/KnowledgeOS/releases" class="ael-resource-card">
+          <div class="ael-resource-icon">🏷️</div>
+          <h3>Releases</h3>
+          <p>Version history, changelog, and release artifacts.</p>
+        </a>
+        <a href="https://github.com/aymanelmasryael/KnowledgeOS/issues" class="ael-resource-card">
+          <div class="ael-resource-icon">🐛</div>
+          <h3>Issues</h3>
+          <p>Report bugs, request features, track development progress.</p>
+        </a>
+        <a href="https://github.com/aymanelmasryael/KnowledgeOS/blob/master/CONTRIBUTING.md" class="ael-resource-card">
+          <div class="ael-resource-icon">🤝</div>
+          <h3>Contributing</h3>
+          <p>Contribution guidelines, coding standards, and PR workflow.</p>
+        </a>
+        <a href="https://github.com/aymanelmasryael/KnowledgeOS/blob/master/docs/ENGINEERING-CHARTER.md" class="ael-resource-card">
+          <div class="ael-resource-icon">📋</div>
+          <h3>Engineering Charter</h3>
+          <p>The principles and governance that guide every decision.</p>
+        </a>
+        <a href="https://github.com/aymanelmasryael/KnowledgeOS/blob/master/LICENSE" class="ael-resource-card">
+          <div class="ael-resource-icon">📄</div>
+          <h3>License</h3>
+          <p>MIT — open source, freely available for use and contribution.</p>
+        </a>
       </div>
     </div>
   </section>
 
   <!-- Charter -->
-  <section class="ael-section" id="charter">
+  <section class="ael-section ael-section-alt" id="charter">
     <div class="ael-section-inner">
       <div class="ael-section-header">
         <span class="ael-section-tag">Governance</span>
@@ -185,23 +276,8 @@ console.<span class="ael-code-fn">log</span>(platform.operations);</code></pre>
           <h3>No decision outranks evidence.</h3>
         </div>
       </div>
-      <div class="ael-charter-status">
-        <div class="ael-status-row">
-          <span class="ael-status-label">Engineering Charter</span>
-          <span class="ael-status-value ael-status-active">v1.0 Adopted</span>
-        </div>
-        <div class="ael-status-row">
-          <span class="ael-status-label">Foundation Cycle</span>
-          <span class="ael-status-value">Closed</span>
-        </div>
-        <div class="ael-status-row">
-          <span class="ael-status-label">Status</span>
-          <span class="ael-status-value ael-status-active">Operational Mode</span>
-        </div>
-        <div class="ael-status-row">
-          <span class="ael-status-label">Next Cycle</span>
-          <span class="ael-status-value">Pending verified community evidence</span>
-        </div>
+      <div style="text-align: center; margin-top: 32px;">
+        <a href="https://github.com/aymanelmasryael/KnowledgeOS/blob/master/docs/ENGINEERING-CHARTER.md" class="ael-btn ael-btn-outline">Read the Full Charter</a>
       </div>
     </div>
   </section>
@@ -216,10 +292,11 @@ console.<span class="ael-code-fn">log</span>(platform.operations);</code></pre>
           <span>Designed and engineered by Ayman Elmasry</span>
         </div>
       </div>
-      <div class="ael-footer-meta">
-        <span>AEL Digital Studio™</span>
-        <span>AEL Vision Framework v2.2</span>
-        <span>© 2026 AEL Digital Studio. All rights reserved.</span>
+      <div class="ael-footer-links">
+        <a href="https://github.com/aymanelmasryael/KnowledgeOS/blob/master/docs/index.md">Documentation</a>
+        <a href="docs/api/index.html">API Reference</a>
+        <a href="https://github.com/aymanelmasryael/KnowledgeOS/tree/master/examples">Examples</a>
+        <a href="https://github.com/aymanelmasryael/KnowledgeOS">GitHub</a>
       </div>
     </div>
   </footer>

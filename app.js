@@ -1,17 +1,16 @@
 /**
  * KnowledgeOS — Interactive Elements
- * AEL Digital Studio™
  */
 
 (function () {
   'use strict';
 
-  // Smooth scroll for nav links
+  // Smooth scroll for same-page anchor links only
   document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
     anchor.addEventListener('click', function (e) {
-      e.preventDefault();
       var target = document.querySelector(this.getAttribute('href'));
       if (target) {
+        e.preventDefault();
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     });
@@ -65,7 +64,7 @@
   }
 
   // Fade-in on scroll
-  var fadeElements = document.querySelectorAll('.ael-arch-card, .ael-charter-card, .ael-code-block, .ael-charter-status');
+  var fadeElements = document.querySelectorAll('.ael-arch-card, .ael-charter-card, .ael-code-block, .ael-resource-card');
   if (fadeElements.length) {
     fadeElements.forEach(function (el) {
       el.style.opacity = '0';

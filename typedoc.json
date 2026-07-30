@@ -1,0 +1,27 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "name": "KnowledgeOS API Reference",
+  "entryPoints": [
+    "kernel/src/index.ts",
+    "persistence/src/index.ts",
+    "graph/src/index.ts",
+    "search/src/index.ts",
+    "plugins/src/index.ts",
+    "api/src/index.ts",
+    "sdk/typescript/src/index.ts"
+  ],
+  "entryPointStrategy": "expand",
+  "out": "docs/api",
+  "tsconfig": "tsconfig.json",
+  "excludePrivate": true,
+  "excludeProtected": true,
+  "excludeInternal": true,
+  "excludeExternals": true,
+  "sort": ["kind", "visibility", "alphabetical"],
+  "plugin": ["typedoc-plugin-missing-exports"],
+  "categorizeByGroup": true,
+  "categoryOrder": ["Kernel", "Persistence", "Graph", "Search", "Plugins", "API", "SDK", "*"],
+  "githubPages": false,
+  "readme": "none",
+  "skipErrorChecking": true
+}

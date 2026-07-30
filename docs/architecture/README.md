@@ -2,7 +2,10 @@
 
 ## v1.0 — Architecture Freeze
 
-This document provides a high-level overview of the KnowledgeOS architecture. For detailed specifications, see `specs/`.
+> **Navigation:** See [docs/index.md](../index.md) for the full documentation hub.
+> For detailed specifications, see `specs/` in the repository root.
+
+This document provides a high-level overview of the KnowledgeOS architecture.
 
 ## Layer Architecture
 

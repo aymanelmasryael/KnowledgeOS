@@ -321,6 +321,13 @@ body {
   box-shadow: 0 16px 48px rgba(0, 116, 255, 0.1);
 }
 
+a.ael-arch-card {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  cursor: pointer;
+}
+
 .ael-arch-layer {
   display: inline-block;
   font-size: 11px;
@@ -354,6 +361,49 @@ body {
   font-size: 13px;
   font-family: var(--ael-mono);
   color: var(--ael-text-muted);
+}
+
+/* Developer Resources Grid */
+.ael-resources-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+a.ael-resource-card {
+  display: block;
+  background: var(--ael-bg-card);
+  border: 1px solid var(--ael-border);
+  border-radius: var(--ael-radius);
+  padding: 24px;
+  text-decoration: none;
+  color: inherit;
+  transition: all var(--ael-transition);
+  backdrop-filter: blur(10px);
+}
+
+.ael-resource-card:hover {
+  border-color: var(--ael-blue);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0, 116, 255, 0.1);
+}
+
+.ael-resource-icon {
+  font-size: 28px;
+  margin-bottom: 12px;
+  line-height: 1;
+}
+
+.ael-resource-card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.ael-resource-card p {
+  font-size: 13px;
+  color: var(--ael-text-muted);
+  line-height: 1.5;
 }
 
 /* Code Block */
@@ -515,6 +565,23 @@ body {
   color: var(--ael-text-muted);
 }
 
+.ael-footer-links {
+  display: flex;
+  gap: 24px;
+}
+
+.ael-footer-links a {
+  color: var(--ael-text-muted);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition: color var(--ael-transition);
+}
+
+.ael-footer-links a:hover {
+  color: var(--ael-blue);
+}
+
 .ael-footer-meta {
   display: flex;
   gap: 24px;
@@ -529,6 +596,9 @@ body {
   .ael-hero-actions { flex-direction: column; align-items: center; }
   .ael-hero-stats { gap: 24px; flex-wrap: wrap; }
   .ael-nav-links { display: none; }
+  .ael-nav-links a { font-size: 12px; }
   .ael-footer-inner { flex-direction: column; gap: 24px; text-align: center; }
+  .ael-footer-links { flex-direction: column; align-items: center; gap: 12px; }
   .ael-footer-meta { flex-direction: column; align-items: center; }
+  .ael-resources-grid { grid-template-columns: 1fr; }
 }

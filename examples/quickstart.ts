@@ -2,24 +2,33 @@
  * KnowledgeOS Quickstart — Working Example
  *
  * Prerequisites: npm install && npm run build
- * Run: npx tsx examples/quickstart.ts
+ * Run: npm start          (or: npx tsx examples/quickstart.ts)
  *
- * This example demonstrates the complete KnowledgeOS platform:
- * 1. Boot the Kernel with configuration
- * 2. Register a service
- * 3. Use the EventBus for communication
- * 4. Show the platform description via the Public API
- * 5. Demonstrate the SDK client with in-memory transport
+ * A concise tour of the KnowledgeOS platform:
+ *   1. Boot the Kernel with configuration
+ *   2. Register a service and use DI
+ *   3. Use the EventBus for communication
+ *   4. Create a Knowledge Graph with nodes and edges
+ *   5. Build a search index and run queries
+ *   6. Demonstrate the Public API facade
+ *   7. SDK client with in-memory transport
+ *   8. Clean shutdown
  */
 
 import { Kernel } from "../kernel/src/index.js";
 import { KnowledgeGraphAPI } from "../graph/src/index.js";
+import { SearchAPI } from "../search/src/index.js";
 import { PublicAPI, createUUID } from "../api/src/index.js";
 import {
   KnowledgeClient,
   InMemoryTransportAdapter,
 } from "../sdk/typescript/src/index.js";
 import type { TransportRequest, TransportResponse } from "../sdk/typescript/src/index.js";
+
+function makeMetadata(creator: string) {
+  const now = new Date().toISOString();
+  return { createdAt: now, createdBy: creator, modifiedAt: now, modifiedBy: creator, version: 1, revision: null };
+}
 
 async function main() {
   console.log("╔════════════════════════════════════════════╗");
@@ -39,13 +48,11 @@ async function main() {
   });
 
   await kernel.run();
-  console.log("   ✓ Kernel running");
-  console.log(`   State: ${kernel.getState()}`);
-  console.log(`   Uptime: ${kernel.getStats().uptime}ms\n`);
+  console.log(`   ✓ Kernel running (state: ${kernel.getState()}, uptime: ${kernel.getStats().uptime}ms)\n`);
 
   // ─── 2. Register a Service ───────────────────────────────
 
-  console.log("2. Registering services...");
+  console.log("2. Registering service...");
 
   kernel.registerService({
     name: "knowledge-service",
@@ -58,18 +65,14 @@ async function main() {
   });
 
   kernel.register<{ name: string }>("config.app", () => ({ name: "Quickstart Demo" }));
-
   console.log(`   ✓ ${kernel.getStats().servicesRegistered} service(s) registered\n`);
 
   // ─── 3. EventBus Communication ─────────────────────────
 
   console.log("3. EventBus communication...");
 
-  const events: string[] = [];
-
   kernel.on("custom.event", (event) => {
-    events.push(event.data as string);
-    console.log(`   → Received event: ${event.data}`);
+    console.log(`   → Received: ${event.data}`);
   });
 
   await kernel.emit({
@@ -80,97 +83,106 @@ async function main() {
 
   console.log(`   ✓ ${kernel.getStats().totalEvents} event(s) emitted\n`);
 
-  // ─── 4. Graph Subsystem ─────────────────────────────────
+  // ─── 4. Knowledge Graph ─────────────────────────────────
 
   console.log("4. Knowledge Graph...");
 
-  const graphAPI = new KnowledgeGraphAPI();
-  const graphId = createUUID();
+  const graph = new KnowledgeGraphAPI();
+  graph.init();
+  graph.activate();
 
-  const graph = graphAPI.createGraph({
-    id: graphId,
-    name: "Demo Graph",
-    description: "Quickstart demonstration graph",
-    version: "1.0.0",
-    properties: {},
-    configuration: { allowSelfLoops: false },
-    metadata: {
-      createdAt: new Date().toISOString(),
-      createdBy: createUUID(),
-      modifiedAt: new Date().toISOString(),
-      modifiedBy: createUUID(),
-      version: 1,
-      revision: null,
-    },
-  });
+  const alice = createUUID();
+  graph.registerParticipant(alice, { name: "Alice" });
 
-  console.log("   ✓ Graph created");
-
-  const node1 = graphAPI.addNode({
+  graph.beginTransaction(alice);
+  const node1 = graph.addNode(alice, {
+    objectId: createUUID(),
     labels: ["Person"],
     properties: { name: "Alice", role: "Engineer" },
-    graphId,
   });
-
-  const node2 = graphAPI.addNode({
+  const node2 = graph.addNode(alice, {
+    objectId: createUUID(),
     labels: ["Person"],
     properties: { name: "Bob", role: "Designer" },
-    graphId,
   });
-
-  const node3 = graphAPI.addNode({
+  const node3 = graph.addNode(alice, {
+    objectId: createUUID(),
     labels: ["Project"],
     properties: { name: "KnowledgeOS", status: "Alpha" },
-    graphId,
   });
-
-  const edge1 = graphAPI.addEdge({
-    sourceId: node1.id,
-    targetId: node3.id,
-    label: "works_on",
+  graph.addEdge(alice, {
+    sourceId: node1.data!.id,
+    targetId: node3.data!.id,
+    type: "works_on",
     properties: { since: "2026" },
-    graphId,
   });
-
-  const edge2 = graphAPI.addEdge({
-    sourceId: node2.id,
-    targetId: node3.id,
-    label: "works_on",
+  graph.addEdge(alice, {
+    sourceId: node2.data!.id,
+    targetId: node3.data!.id,
+    type: "works_on",
     properties: { since: "2026" },
-    graphId,
   });
+  graph.commit(alice);
 
-  console.log("   ✓ 3 nodes created");
-  console.log(`   ✓ ${graphAPI.getGraph(graphId)?.edgeCount} edges created`);
+  const state = graph.state;
+  console.log(`   ✓ ${state.nodeCount} nodes, ${state.edgeCount} edges created`);
 
-  const traversal = graphAPI.traverse({
-    startNodeId: node1.id,
+  const traversal = graph.traversal({
+    type: "traversal",
+    seeds: [node1.data!.id],
     direction: "outgoing",
     maxDepth: 2,
   });
-
-  console.log(`   ✓ Traversal from "${node1.properties.name}":`);
-  for (const n of traversal.nodes) {
-    if (n.id !== node1.id) {
-      console.log(`     → Found: ${n.properties.name} (${n.labels[0]})`);
+  if (traversal.success && traversal.data) {
+    for (const n of traversal.data.nodes) {
+      console.log(`     → ${n.properties.name} (${n.labels[0]})`);
     }
   }
 
-  // ─── 5. Public API ───────────────────────────────────────
+  // ─── 5. Search ────────────────────────────────────────────
 
-  console.log("\n5. Public API...");
+  console.log("\n5. Search index...");
+
+  const search = new SearchAPI();
+  const allNodes = graph.getNodes().data ?? [];
+  const graphAdapter = {
+    getNode: (id: string) => allNodes.find(n => n.id === id) as any,
+    getEdge: (_id: string) => undefined,
+    getNodes: () => allNodes as any,
+    getEdges: () => [],
+    hasNode: (id: string) => allNodes.some(n => n.id === id),
+    hasEdge: (_id: string) => false,
+  };
+  search.initialize({ graphId: graph.graphId, indexName: "quickstart" }, graphAdapter);
+
+  const results = search.search({ query: "Alice", options: { maxResults: 5 } });
+  console.log(`   ✓ Search "Alice": ${results.results.length} results`);
+
+  const suggestions = search.suggest({ prefix: "Bo" });
+  console.log(`   ✓ Suggestions "Bo": ${suggestions.length}`);
+  console.log();
+
+  // ─── 6. Public API ───────────────────────────────────────
+
+  console.log("6. Public API...");
 
   const api = new PublicAPI({ version: "1.0.0", apiVersion: "v1" });
+  api.registerHandler("system.status", async () => ({
+    success: true,
+    data: { status: "running", version: "1.0.0", uptime: kernel.getStats().uptime, nodes: graph.state.nodeCount, edges: graph.state.edgeCount },
+    error: null,
+    metadata: {} as any,
+    operations: [],
+  }));
 
   const description = api.describe();
   console.log(`   ✓ API v${description.apiVersion}`);
   console.log(`   ✓ ${description.operationGroups.reduce((s, g) => s + g.count, 0)} operations`);
   console.log(`   ✓ ${description.errorCatalog.totalErrors} error codes`);
-  console.log(`   ✓ ${description.capabilities.length} capabilities`);
 
-  // ─── 6. SDK Client (in-memory) ──────────────────────────
+  // ─── 7. SDK Client ──────────────────────────────────────
 
-  console.log("\n6. SDK Client (in-memory transport)...");
+  console.log("\n7. SDK Client (in-memory transport)...");
 
   const handler = async (request: TransportRequest): Promise<TransportResponse> => {
     const body = request.body as Record<string, unknown>;
@@ -179,36 +191,23 @@ async function main() {
       headers: { "content-type": "application/json" },
       body: {
         success: true,
-        data: {
-          message: `Mock response for ${request.method} ${request.path}`,
-          echo: body,
-        },
+        data: { message: `Mock response for ${request.method} ${request.path}`, echo: body },
         error: null,
-        metadata: {
-          requestId: "demo-request-id",
-          timestamp: new Date().toISOString(),
-          duration: 0,
-          version: "1.0.0",
-          transport: "sdk",
-          traceId: null,
-          spanId: null,
-          dryRun: false,
-        },
+        metadata: { requestId: "demo-request-id", timestamp: new Date().toISOString(), duration: 0, version: "1.0.0", transport: "sdk", traceId: null, spanId: null, dryRun: false },
         operations: [],
       },
     };
   };
 
-  const client = KnowledgeClient.builder()
+  const config = KnowledgeClient.builder()
     .endpoint("http://localhost:3000")
     .tokenAuth("demo-token")
     .fixedVersion("v1")
-    .withAdapter(new InMemoryTransportAdapter(handler))
     .build();
 
+  const client = new KnowledgeClient(config, new InMemoryTransportAdapter(handler));
   const platform = await client.discovery().describe();
-  console.log(`   ✓ SDK client built`);
-  console.log(`   ✓ Discovery returned ${(platform as unknown as { operations?: number })?.operations ?? "mock"} operations`);
+  console.log(`   ✓ SDK client built, discovery returned OK`);
 
   // ─── Summary ─────────────────────────────────────────────
 
@@ -220,14 +219,15 @@ async function main() {
   console.log("  • Service registration & DI container");
   console.log("  • EventBus publish/subscribe");
   console.log("  • Knowledge Graph (nodes, edges, traversal)");
+  console.log("  • Search indexing and full-text query");
   console.log("  • Public API with self-description");
   console.log("  • SDK Client with in-memory transport");
   console.log("\nNext steps:");
-  console.log("  • Run the full test suite: npm test");
-  console.log("  • Explore the architecture: docs/");
-  console.log("  • Build your own knowledge application\n");
+  console.log("  • npm run docs:api     — Browse API Reference");
+  console.log("  • npm test              — Run test suite");
+  console.log("  • npx tsx examples/    — More examples");
+  console.log("  • docs/                — Full documentation\n");
 
-  // Clean shutdown
   await kernel.stop();
 }
 

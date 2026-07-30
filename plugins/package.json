@@ -1,5 +1,5 @@
 {
-  "name": "@knowledgeos/plugin",
+  "name": "@knowledgeos/plugins",
   "version": "1.0.0",
   "private": true,
   "description": "KnowledgeOS Plugin System",

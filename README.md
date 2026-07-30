@@ -501,7 +501,7 @@ Read the full [Engineering Charter](docs/ENGINEERING-CHARTER.md) before contribu
 
 ## License
 
-© 2026 AEL Digital Studio — Ayman Elmasry. All rights reserved.
+MIT — see [LICENSE](LICENSE) for details.
 
 ---
 
@@ -515,5 +515,5 @@ Read the full [Engineering Charter](docs/ENGINEERING-CHARTER.md) before contribu
   <em>AEL Vision Framework v2.2</em><br>
   <em>AEL Prompt IP System v1.0</em>
   <br><br>
-  <sub>© 2026 AEL Digital Studio — Ayman Elmasry. All rights reserved.</sub>
+  <sub>© 2026 AEL Digital Studio — Ayman Elmasry. MIT License.</sub>
 </div>
