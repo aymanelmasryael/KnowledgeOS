@@ -43,7 +43,7 @@
     "prettier": "^3.4.0",
     "typedoc": "^0.28.20",
     "typedoc-plugin-missing-exports": "^4.1.4",
-    "typescript": "^5.7.0",
+    "typescript": "^7.0.2",
     "vitest": "^3.0.0"
   },
   "engines": {

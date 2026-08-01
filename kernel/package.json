@@ -19,7 +19,7 @@
     "@types/node": "^26.1.1",
     "eslint": "^9.0.0",
     "prettier": "^3.4.0",
-    "typescript": "^5.7.0",
+    "typescript": "^7.0.2",
     "vitest": "^3.0.0"
   }
 }
